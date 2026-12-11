@@ -1,6 +1,6 @@
-![f1: illustrative UOR Foundation PNG placeholder, not approved project artwork](assets/readme-banner-PLACEHOLDER.png)
+![F1: Mathematical research](assets/readme-banner.webp)
 
-*Temporary Foundation illustration, pending project brand approval.*
+[PNG banner fallback](assets/readme-banner.png)
 
 # The 𝔽₁ Square with an Intersection Theory
 
@@ -35,6 +35,8 @@ negative-definiteness *is* RH.
 
 ## What is in this repository
 
+For a first reading, start with the [construction specification](docs/f1_square_intersection_theory.md) and [open-object analysis](docs/missing_object_over_Q.md). The detailed proof-layer inventory below is the project's recorded research account, not an independently replayed proof review. The Lean build and honesty audit check the formalized statements and their axiom boundary; they do not establish the open crux.
+
 | path | what it is |
 |---|---|
 | [`F1Square.lean`](F1Square.lean) | Lean 4 formalization of the target object and its intersection theory (`UOR.Bridge.F1Square`), with the honest status of each result and a `F1SquareStatus` roll-up, now imports the proof layer and carries an elaboration-checked `example` tying each established field to a genuine theorem. |
@@ -66,7 +68,7 @@ carry their genuine status; the crux does not.
 
 The Lean formalization extends the **UOR-Foundation** library and is pinned, for reproducibility, to
 [`UOR-Framework` **v0.5.2**](https://github.com/UOR-Foundation/UOR-Framework/releases/tag/v0.5.2) —
-the latest UOR-Framework release that ships the `lean4/` library. The exact revision is frozen in
+the selected release that supplies the `lean4/` library. The exact revision is frozen in
 [`lake-manifest.json`](lake-manifest.json).
 
 ## Building
@@ -75,11 +77,13 @@ Requires [`elan`](https://github.com/leanprover/elan) (the Lean toolchain manage
 version (`leanprover/lean4:v4.16.0`) is read from [`lean-toolchain`](lean-toolchain).
 
 ```sh
-lake update   # resolve and fetch the pinned `uor` dependency (first time only)
-lake build    # compile F1Square against UOR-Framework v0.5.2
+git clone https://github.com/UOR-Foundation/f1.git
+cd f1
+lake build F1Square
+bash scripts/honesty_audit.sh
 ```
 
-CI runs `lake build` on every push and pull request.
+Keep the committed `lake-manifest.json` unchanged for reproduction. CI runs `lake build F1Square` and the mechanized honesty audit on pushes to main and pull requests. A successful audit establishes the checked axiom boundary, not a solution of RH. These commands have not been independently replayed for this README change.
 
 ## Versioning
 
